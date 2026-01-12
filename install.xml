@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+    <id>Sending shipping label</id>
+    <name>Sending shipping label</name>
+    <version>3.0</version>
+    <author>siafinfoweb.com</author>
+    <link>http://www.siafinfoweb.com</link>
+    <code>sending_shipping_labels</code>
+    <description>Sending shipping label</description>
+    <vqmver required="true">2.6.1</vqmver>
+
+	<file path="admin/view/template/sale/order_info.twig">
+		<operation>
+			<search><![CDATA[<div class="pull-right">]]></search>
+			<add position="iafter"><![CDATA[<div class="pull-right">
+                {% if module_sending_shipping_status %}
+                    <a href="{{ sending_shipping_url }}" target="_blank" class="btn btn-primary"><i class="fa fa-tags"></i> {{ 'Sending' }}</a>
+					<a href="{{ sending_pickup_url }}" target="_blank" class="btn btn-primary"><i class="fa fa-tags"></i> {{ 'Sending Pickup' }}</a>
+                {% endif %}
+            ]]></add>
+		</operation>
+	</file>
+	<file path="admin/controller/sale/order.php">
+		<operation>
+			<search><![CDATA[$data['ip']]]></search>
+			<add position="after"><![CDATA[
+			$data['module_sending_shipping_status'] = $this->config->get('module_sending_shipping_status');
+			$data['sending_shipping_url'] = $this->url->link('extension/module/sending_shipping/create','order_id=' . $order_id . '&user_token=' . $this->session->data['user_token'],true);
+			$data['sending_pickup_url'] = $this->url->link('extension/module/sending_shipping/createpickup','order_id=' . $order_id . '&user_token=' . $this->session->data['user_token'],true);
+			]]></add>
+		</operation>
+		<operation>
+			<search><![CDATA[$data['delete']]]></search>
+			<add position="after"><![CDATA[
+			$data['module_sending_shipping_status'] = $this->config->get('module_sending_shipping_status');
+			$data['sending_shipping_url'] = $this->url->link('extension/module/sending_shipping/create','&user_token=' . $this->session->data['user_token'],true);
+			]]></add>
+		</operation>
+	</file>
+
+    <file path="admin/view/template/sale/order_list.twig">
+        <operation>
+			<search><![CDATA[<div class="pull-right">]]></search>
+			<add position="iafter"><![CDATA[<div class="pull-right">
+                {% if module_sending_shipping_status %}
+                    <!--<button type="submit" id="button-generate-sending" form="form-order" formaction="{{ sending_shipping_url }}" formtarget="_blank" data-toggle="tooltip" title="{{ 'Sending' }}" class="btn btn-info"><i class="fa fa-tags"></i></button>-->
+                {% endif %}
+            ]]></add>
+		</operation>
+		<operation>
+			<search><![CDATA[{{ footer }}]]></search>
+			<add position="before"><![CDATA[
+			<script type="text/javascript"><!--
+			$('#button-generate-sending').on('click', function () {
+                $('#form-order').attr('action', this.getAttribute('formAction'));
+			//--></script>
+            ]]></add>
+		</operation>
+    </file>
+    <file path="catalog/controller/common/home.php">
+        <operation>
+			<search><![CDATA[<public function index()]]></search>
+			<add position="before"><![CDATA[<div class="pull-right">
+               public function unsetpdf(){
+            		$query = $this->db->query("SELECT * FROM `" . DB_PREFIX . "order_sending_label` WHERE date_generated < DATE_SUB(NOW(), INTERVAL 15 DAY)");
+            		if ($query->rows) {
+            			foreach ($query->rows as $row) {
+            				$currentDate = new DateTime();
+            				$dateGenerated = new DateTime($row['date_generated']);
+            				$interval = $currentDate->diff($dateGenerated);
+            	
+            				// Compare the number of days
+            				if ($interval->days > 15) {
+            					$path = $row['label_path'];
+            					
+            					// Ensure the file exists before attempting to delete it
+            					if (file_exists(DIR_STORAGE . $path)) {
+            						unlink(DIR_STORAGE . $path);
+            					}
+            				}
+            			}
+            		}
+            	}
+            ]]></add>
+		</operation>
+    </file>
+</modification>
