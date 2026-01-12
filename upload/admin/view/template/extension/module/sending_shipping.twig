@@ -1,0 +1,231 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module" class="form-horizontal">
+          <ul class="nav nav-tabs">
+            <li class="active" id="li-tab-settings"><a href="#tab-settings" data-toggle="tab">{{ tab_settings }}</a></li>
+            <li id="li-tab-address"><a href="#tab-address" data-toggle="tab">{{ tab_address }}</a></li>
+        </ul>
+        <div class="tab-content">
+		      <div class="tab-pane active" id="tab-settings">
+            <div class="form-group">
+              <label class="col-sm-2 control-label" for="input-status">{{ entry_client_environment }}</label>
+              <div class="col-sm-10">
+                <select name="module_sending_shipping_environment" id="input-status" class="form-control">
+                  <option value="test" {{ module_sending_shipping_environment == 'test' ? 'selected="selected"' : '' }}>{{ text_test }}</option>
+                  <option value="live" {{ module_sending_shipping_environment == 'live' ? 'selected="selected"' : '' }}>{{ text_live }}</option>
+                </select>
+              </div>
+            </div>
+        
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-name">{{ entry_client_type }}</label>
+                <div class="col-sm-10">
+                  <input type="text" name="module_sending_shipping_type" value="{{ module_sending_shipping_type }}" placeholder="{{ entry_client_type }}" id="input-name" class="form-control" />
+                </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-client-center">{{ entry_client_center }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_client_center" value="{{ module_sending_shipping_client_center }}" placeholder="{{ entry_client_center }}" id="input-client-center" class="form-control" />
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-client-id">{{ entry_client_id }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_client_id" value="{{ module_sending_shipping_client_id }}" placeholder="{{ entry_client_id }}" id="input-client-id" class="form-control" />
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-client-secret">{{ entry_client_secret }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_client_secret" value="{{ module_sending_shipping_client_secret }}" placeholder="{{ entry_client_secret }}" id="input-client-secret" class="form-control" />
+                  </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_direct_delivery }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_directDelivery" id="module_sending_shipping_directDelivery" class="form-control">
+                        <option value="1" {{ module_sending_shipping_directDelivery == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_directDelivery == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_agreed_price }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_agreedPrice" id="module_sending_shipping_agreedPrice" class="form-control">
+                        <option value="1" {{ module_sending_shipping_agreedPrice == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_agreedPrice == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_department_store }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_departmentStore" id="module_sending_shipping_departmentStore" class="form-control">
+                        <option value="1" {{ module_sending_shipping_departmentStore == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_departmentStore == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_return_shipment }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_returnShipment" id="module_sending_shipping_returnShipment" class="form-control">
+                        <option value="1" {{ module_sending_shipping_returnShipment == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_returnShipment == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_agree_return }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_agreeReturn" id="module_sending_shipping_agreeReturn" class="form-control">
+                        <option value="1" {{ module_sending_shipping_agreeReturn == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_agreeReturn == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_special_cargo }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_specialCargo" id="module_sending_shipping_specialCargo" class="form-control">
+                        <option value="1" {{ module_sending_shipping_specialCargo == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_specialCargo == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_postponed_delivery }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_postponedDelivery" id="module_sending_shipping_postponedDelivery" class="form-control">
+                        <option value="1" {{ module_sending_shipping_postponedDelivery == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_postponedDelivery == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_saturday_delivery }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_saturdayDelivery" id="module_sending_shipping_saturdayDelivery" class="form-control">
+                        <option value="1" {{ module_sending_shipping_saturdayDelivery == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_saturdayDelivery == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_send_mail }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_sendMail" id="module_sending_shipping_sendMail" class="form-control">
+                        <option value="1" {{ module_sending_shipping_sendMail == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_sendMail == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">{{ entry_send_sms }}</label>
+                <div class="col-sm-10">
+                    <select name="module_sending_shipping_sendSms" id="module_sending_shipping_sendSms" class="form-control">
+                        <option value="1" {{ module_sending_shipping_sendSms == 1?'selected':'' }}>{{ text_yes }}</option>
+                        <option value="0" {{ module_sending_shipping_sendSms == 0?'selected':'' }}>{{ text_no }}</option>
+                    </select>
+                </div>
+            </div>
+
+              <div class="form-group">
+                <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+                <div class="col-sm-10">
+                  <select name="module_sending_shipping_status" id="input-status" class="form-control">
+                    {% if module_sending_shipping_status %}
+                    <option value="1" selected="selected">{{ text_enabled }}</option>
+                    <option value="0">{{ text_disabled }}</option>
+                    {% else %}
+                    <option value="1">{{ text_enabled }}</option>
+                    <option value="0" selected="selected">{{ text_disabled }}</option>
+                    {% endif %}
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="tab-address">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-client-name">{{ entry_client_name }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_client_name" value="{{ module_sending_shipping_client_name }}" placeholder="{{ entry_client_name }}" id="input-client-name" class="form-control" />
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-street">{{ entry_street }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_street" value="{{ module_sending_shipping_street }}" placeholder="{{ entry_street }}" id="input-street" class="form-control" />
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-country">{{ entry_country }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_country" value="{{ module_sending_shipping_country }}" placeholder="{{ entry_country }}" id="input-country" class="form-control" />
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-zipcode">{{ entry_zipcode }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_zipcode" value="{{ module_sending_shipping_zipcode }}" placeholder="{{ entry_zipcode }}" id="input-zipcode" class="form-control" />
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-city">{{ entry_city }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_city" value="{{ module_sending_shipping_city }}" placeholder="{{ entry_city }}" id="input-city" class="form-control" />
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="input-province">{{ entry_province }}</label>
+                  <div class="col-sm-10">
+                      <input type="text" name="module_sending_shipping_province" value="{{ module_sending_shipping_province }}" placeholder="{{ entry_province }}" id="input-province" class="form-control" />
+                  </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}
